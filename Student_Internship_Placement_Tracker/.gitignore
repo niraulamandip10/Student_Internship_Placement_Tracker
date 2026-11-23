@@ -1,0 +1,46 @@
+﻿# Build outputs
+bin/
+obj/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Temporary files
+[Tt]emp/
+[Tt]mp/
+[Dd]ebug/
+[Rr]elease/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Publish and build artifacts
+publish/
+artifacts/
+
+# Test results
+TestResults/
+
+# Node dependencies
+node_modules/

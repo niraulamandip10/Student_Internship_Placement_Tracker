@@ -1,0 +1,335 @@
+﻿STUDENT INTERNSHIP PLACEMENT TRACKER
+PROJECT DESIGN GUIDELINES
+
+Version: 1.0 Design Style: Modern Professional Admin Dashboard
+
+==================================================
+
+PROJECT OVERVIEW
+
+Project Name: Student Internship Placement Tracker
+
+Technology:
+
+ASP.NET Core MVC
+C#
+Dapper
+PSQL Server
+HTML, CSS, JavaScript
+Bootstrap 
+
+The application is designed to manage students, companies, internship opportunities and student applications.
+
+The UI must look modern, professional, clean and easy to use.
+
+==================================================
+
+OFFICIAL PROJECT COLOR PALETTE
+
+Use the following colors consistently throughout the entire application.
+
+PRIMARY COLOR: Navy Blue HEX: #172554
+
+Usage:
+
+Sidebar background
+Main navigation elements
+Important headings
+Primary branding
+
+SECONDARY COLOR: Royal Blue HEX: #2563EB
+
+Usage:
+
+Primary buttons
+Active navigation items
+Links
+Interactive elements
+Selected dropdown options
+
+BACKGROUND COLOR: Light Gray HEX: #F1F5F9
+
+Usage:
+
+Main page background
+Dashboard background
+Section backgrounds
+
+CARD COLOR: White HEX: #FFFFFF
+
+Usage:
+
+Form containers
+Dashboard cards
+Tables
+Content sections
+Modal backgrounds
+
+SUCCESS COLOR: Green HEX: #16A34A
+
+Usage:
+
+Success messages
+Active status
+Completed applications
+Successful operations
+
+ADDITIONAL COLORS:
+
+Text Primary: #0F172A Text Secondary: #64748B Border Color: #E2E8F0 Error Color: #DC2626 Warning Color: #F59E0B
+
+==================================================
+
+COLOR USAGE RULES
+Navy Blue must remain the primary branding color.
+Royal Blue must be used for primary actions.
+Light Gray must be the default page background.
+White must be used for cards and content containers.
+Green must be reserved for success-related elements.
+Red must be reserved for errors and destructive actions.
+Avoid introducing random colors.
+Maintain consistent contrast and readability.
+
+==================================================
+
+TYPOGRAPHY
+
+Use a clean modern font.
+
+Preferred fonts:
+
+Inter
+Roboto
+system-ui
+
+Typography guidelines:
+
+Page Titles: 24px - 28px, semibold
+
+Section Headings: 16px - 20px, semibold
+
+Form Labels: 13px - 14px, medium
+
+Input Text: 14px - 15px
+
+Helper Text: 12px - 13px
+
+==================================================
+
+COMPONENT DESIGN
+
+CARDS:
+
+White background
+Subtle border
+Border radius: 10px - 12px
+Soft shadow
+Consistent internal padding
+
+INPUT FIELDS:
+
+White background
+Light gray border
+Border radius: 6px - 8px
+Consistent height
+Clear focus state using Royal Blue
+Proper validation messages
+
+BUTTONS:
+
+Primary Button:
+
+Background: #2563EB
+Text: White
+Rounded corners
+Clear hover state
+
+Secondary Button:
+
+White or light gray background
+Navy or dark text
+Subtle border
+
+Danger Button:
+
+Background: #DC2626
+
+TABLES:
+
+Clean white background
+Light gray borders
+Clear column headings
+Consistent row spacing
+Subtle hover effect
+Responsive behavior
+
+BADGES:
+
+Green for success/active
+Yellow for pending
+Red for rejected/inactive
+Blue for informational status
+
+==================================================
+
+PAGE LAYOUT
+
+Use a consistent admin dashboard layout.
+
+SIDEBAR:
+
+Navy Blue background (#172554)
+White navigation text
+Royal Blue active navigation state
+Consistent icons
+Clear navigation grouping
+
+TOP NAVBAR:
+
+White background
+Subtle bottom border
+Profile section
+Notification area if required
+
+MAIN CONTENT:
+
+Light Gray background (#F1F5F9)
+Consistent page padding
+Breadcrumb navigation
+Clear page title
+White content cards
+
+==================================================
+
+STUDENT CREATE PAGE DESIGN
+
+The Student Create page will be the initial reference page for the entire application.
+
+Organize the form into these sections:
+
+A. Personal Information
+
+First Name
+Middle Name
+Last Name
+Date of Birth
+Gender
+
+B. Academic Information
+
+Registration Number
+Batch Year
+
+C. Contact Information
+
+Phone Number
+Email
+Address
+
+D. Professional Information
+
+Skills (multiple tags)
+GitHub URL
+LinkedIn URL
+Resume / CV upload (PDF)
+
+UI requirements:
+
+Modern card-based form layout
+Two-column layout where appropriate
+Clear section headings
+Required field indicators
+Modern dropdowns
+Tag-based skills input
+Drag-and-drop resume upload area
+Save Student button
+Cancel button
+Responsive mobile layout
+
+==================================================
+
+RESPONSIVE DESIGN
+
+Desktop:
+
+Full sidebar
+Two-column forms where appropriate
+Comfortable spacing
+
+Tablet:
+
+Responsive sidebar
+Adjusted form columns
+
+Mobile:
+
+Single-column forms
+Mobile-friendly navigation
+Full-width buttons where appropriate
+No horizontal overflow
+
+==================================================
+
+GLOBAL THEME CONSISTENCY RULE
+
+THIS IS A VERY IMPORTANT REQUIREMENT.
+
+The color palette and design system defined in this file are the OFFICIAL DESIGN STANDARD for the entire project.
+
+Whenever I request a new page or feature in the future, you MUST:
+
+Read this PROJECT_DESIGN_GUIDELINES.txt file first.
+Reuse the same color palette.
+Reuse the same typography.
+Reuse the same sidebar and navbar design.
+Reuse the same card styles.
+Reuse the same input and button styles.
+Maintain consistent spacing and border radius.
+Maintain the same responsive design principles.
+Reuse existing CSS and shared components wherever possible.
+Avoid creating a completely different visual theme.
+
+Future pages include:
+
+Student List
+Student Details
+Student Edit
+Company Management
+Internship Management
+Application Management
+Admin Dashboard
+Student Dashboard
+Reports
+
+Every page must look like part of the same professional application.
+
+If reusable components or CSS variables already exist, extend and reuse them instead of duplicating styles.
+
+Do not unnecessarily rewrite existing working layouts.
+
+==================================================
+
+OPENCODE AI WORKING INSTRUCTIONS
+
+Before implementing any UI:
+
+Inspect the existing project structure.
+Inspect existing layouts and CSS files.
+Understand the existing frontend framework.
+Follow the existing coding conventions.
+Do not assume technologies that are not present.
+
+When I ask for PLANNING ONLY:
+
+Analyze and provide a detailed implementation plan.
+Do not write code.
+Do not modify files.
+Wait for my approval.
+
+When I ask for IMPLEMENTATION:
+
+Implement only the requested page or feature.
+Preserve existing functionality.
+Follow this design guideline.
+Avoid unnecessary changes to unrelated files.
+================================================== END OF DESIGN GUIDELINES

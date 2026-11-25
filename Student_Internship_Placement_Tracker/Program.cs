@@ -1,10 +1,14 @@
+using Microsoft.Extensions.FileProviders;
 using Student_Internship_Placement_Tracker.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var uploadSettings = UploadSettings.Resolve(builder.Configuration, builder.Environment);
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IDbConnectionProvider>();
+builder.Services.AddSingleton(uploadSettings);
 
 var app = builder.Build();
 
@@ -17,6 +21,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadSettings.ResumeRoot),
+    RequestPath = UploadSettings.RequestPath
+});
 app.UseRouting();
 
 app.UseAuthorization();

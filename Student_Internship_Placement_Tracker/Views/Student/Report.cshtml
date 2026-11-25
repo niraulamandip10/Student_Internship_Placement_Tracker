@@ -1,0 +1,102 @@
+@model IEnumerable<StudentModel>
+@{
+    ViewData["Title"] = "Student Report";
+    var students = Model.ToList();
+    var activeCount = students.Count(student => student.Status == Status.Active);
+    var inactiveCount = students.Count(student => student.Status == Status.Inactive);
+}
+
+<div class="page-heading">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+        <span>/</span>
+        <span>Students</span>
+        <span>/</span>
+        <span>Report</span>
+    </nav>
+    <h1 class="page-title">Student Report</h1>
+    <p class="page-subtitle">Review registered students and their placement profile details.</p>
+</div>
+
+<div class="summary-grid">
+    <div class="summary-card">
+        <div class="summary-label">Total Students</div>
+        <div class="summary-value">@students.Count</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Active</div>
+        <div class="summary-value">@activeCount</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Inactive</div>
+        <div class="summary-value">@inactiveCount</div>
+    </div>
+</div>
+
+<section class="content-card table-card">
+    <div class="table-toolbar">
+        <span class="table-toolbar-title">Student Records</span>
+        <a asp-area="" asp-controller="Student" asp-action="Create" class="btn btn-primary">Create Student</a>
+    </div>
+
+    @if (!students.Any())
+    {
+        <div class="empty-state">
+            <strong>No students found</strong>
+            <span>Add a new student to see them listed here.</span>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Registration</th>
+                    <th>Batch</th>
+                    <th>Phone</th>
+                    <th>Date of Birth</th>
+                    <th>Gender</th>
+                    <th>Status</th>
+                    <th>Skills</th>
+                    <th>Resume</th>
+                    <th>Registered</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var student in students)
+                {
+                    var statusBadge = student.Status == Status.Active ? "badge-soft-success" : "badge-soft-danger";
+                    <tr>
+                        <td>
+                            <div class="cell-primary">@student.FirstName @student.MiddleName @student.LastName</div>
+                            <div class="cell-secondary">@student.Email</div>
+                        </td>
+                        <td>@student.RegistrationNumber</td>
+                        <td>@student.Batch</td>
+                        <td>@student.PhoneNumber</td>
+                        <td>@student.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                        <td>@student.Gender</td>
+                        <td>
+                            <span class="@statusBadge">@student.Status</span>
+                        </td>
+                        <td>@(string.IsNullOrWhiteSpace(student.Skills) ? "-" : student.Skills)</td>
+                        <td>
+                            @if (string.IsNullOrWhiteSpace(student.ResumePath))
+                            {
+                                <span class="cell-secondary">No file</span>
+                            }
+                            else
+                            {
+                                <a href="@student.ResumePath" target="_blank" rel="noopener">View</a>
+                            }
+                        </td>
+                        <td>@student.RecDate.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -3,45 +3,81 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - Student_Internship_Placement_Tracker</title>
+    <title>@ViewData["Title"] - Student Internship Placement Tracker</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/Student_Internship_Placement_Tracker.styles.css" asp-append-version="true"/>
 </head>
 <body>
-<header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Student_Internship_Placement_Tracker</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                    </li>
-                </ul>
-            </div>
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    Func<string, string, string> navClass = (controller, action) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase)
+            ? "nav-link active"
+            : "nav-link";
+
+    var dashboardClass = navClass("Home", "Index");
+    var createClass = navClass("Student", "Create");
+    var reportClass = navClass("Student", "Report");
+}
+
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+            <span class="brand-mark">IP</span>
+            <span>Internship Tracker</span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <span class="nav-group-label">Workspace</span>
+            <a class="@dashboardClass" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="nav-dot"></span>Dashboard
+            </a>
+
+            <span class="nav-group-label">Students</span>
+            <a class="@createClass" asp-area="" asp-controller="Student" asp-action="Create">
+                <span class="nav-dot"></span>Create Student
+            </a>
+            <a class="@reportClass" asp-area="" asp-controller="Student" asp-action="Report">
+                <span class="nav-dot"></span>Student Report
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="sidebar-footer-label">Placement Cell</span>
+            <span class="sidebar-footer-value">Admin Workspace</span>
         </div>
-    </nav>
-</header>
-<div class="container">
-    <main role="main" class="pb-3">
-        @RenderBody()
-    </main>
+    </aside>
+
+    <div class="sidebar-overlay"></div>
+
+    <div class="app-main">
+        <header class="topbar">
+            <button class="sidebar-toggle" type="button" aria-label="Toggle navigation">
+                <span class="menu-icon"></span>
+            </button>
+
+            <div class="topbar-title">@ViewData["Title"]</div>
+
+            <div class="topbar-actions">
+                <span class="topbar-role">Admin</span>
+                <div class="profile">
+                    <span class="profile-avatar">AD</span>
+                    <span class="profile-name">Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content" role="main">
+            @RenderBody()
+        </main>
+    </div>
 </div>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2026 - Student_Internship_Placement_Tracker - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-    </div>
-</footer>
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>

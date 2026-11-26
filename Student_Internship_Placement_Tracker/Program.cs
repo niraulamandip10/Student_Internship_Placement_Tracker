@@ -8,9 +8,16 @@ var uploadSettings = UploadSettings.Resolve(builder.Configuration, builder.Envir
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IDbConnectionProvider>();
+builder.Services.AddScoped<DbQueries>();
 builder.Services.AddSingleton(uploadSettings);
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider.GetRequiredService<DbQueries>();
+    await services.InitializeAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

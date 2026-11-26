@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Mvc;
+using Npgsql;
 using Student_Internship_Placement_Tracker.Data;
 using Student_Internship_Placement_Tracker.Models;
 
@@ -11,11 +12,16 @@ public class StudentController : Controller
 
     private readonly IDbConnectionProvider _dbConnectionProvider;
     private readonly UploadSettings _uploadSettings;
+    private readonly ILogger<StudentController> _logger;
 
-    public StudentController(IDbConnectionProvider dbConnectionProvider, UploadSettings uploadSettings)
+    public StudentController(
+        IDbConnectionProvider dbConnectionProvider,
+        UploadSettings uploadSettings,
+        ILogger<StudentController> logger)
     {
         _dbConnectionProvider = dbConnectionProvider;
         _uploadSettings = uploadSettings;
+        _logger = logger;
     }
 
     public IActionResult Create()
@@ -36,8 +42,6 @@ public class StudentController : Controller
             return View(model);
         }
 
-        using var connection = _dbConnectionProvider.CreateConnection();
-
         const string createstd = @"
             INSERT INTO public.students
                 (firstname, middlename, lastname, age, registrationnumber, batch, dateofbirth,
@@ -48,21 +52,31 @@ public class StudentController : Controller
                  @PhoneNumber, @Email, @Address, @Gender, @Status, @RecDate, @Skills, @GithubUrl,
                  @LinkedinUrl, @ResumePath, @GuardianName, @GuardianPhone, @PhotoPath)";
 
-        var rowsAffected = await connection.ExecuteAsync(createstd, model);
-        if (rowsAffected != 1)
+        try
         {
-            TempData["Error"] = "Student could not be saved. Please try again.";
+            await using var connection = _dbConnectionProvider.CreateConnection();
+            await connection.OpenAsync();
+
+            var rowsAffected = await connection.ExecuteAsync(createstd, model);
+            if (rowsAffected != 1)
+            {
+                TempData["Error"] = "Student could not be saved. Please try again.";
+                return View(model);
+            }
+        }
+        catch (PostgresException ex)
+        {
+            _logger.LogError(ex, "Failed to insert student with registration number {RegistrationNumber}.", model.RegistrationNumber);
+            TempData["Error"] = "Student could not be saved because of a database error. Please try again.";
             return View(model);
         }
 
         TempData["Message"] = "Student created successfully";
-        return RedirectToAction("Create");
+        return RedirectToAction("Report");
     }
 
     public async Task<IActionResult> Report()
     {
-        using var connection = _dbConnectionProvider.CreateConnection();
-
         const string getstdreport = @"
             SELECT id, firstname, middlename, lastname, age, registrationnumber, batch, dateofbirth,
                    phonenumber, email, address, gender, status, recdate, skills, githuburl,
@@ -70,7 +84,19 @@ public class StudentController : Controller
             FROM public.students
             ORDER BY id";
 
-        return View(await connection.QueryAsync<StudentModel>(getstdreport));
+        try
+        {
+            await using var connection = _dbConnectionProvider.CreateConnection();
+            await connection.OpenAsync();
+
+            return View(await connection.QueryAsync<StudentModel>(getstdreport));
+        }
+        catch (PostgresException ex)
+        {
+            _logger.LogError(ex, "Failed to load the student report.");
+            TempData["Error"] = "Student report could not be loaded because of a database error.";
+            return View(Array.Empty<StudentModel>());
+        }
     }
 
     private async Task<bool> TrySaveResumeAsync(StudentModel model)

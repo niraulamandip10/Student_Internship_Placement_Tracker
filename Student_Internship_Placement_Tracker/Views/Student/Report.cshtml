@@ -18,6 +18,11 @@
     <p class="page-subtitle">Review registered students and their placement profile details.</p>
 </div>
 
+@if (TempData["Error"] != null)
+{
+    <div class="page-alert page-alert-error">@TempData["Error"]</div>
+}
+
 <div class="summary-grid">
     <div class="summary-card">
         <div class="summary-label">Total Students</div>

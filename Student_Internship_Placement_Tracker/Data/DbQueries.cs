@@ -1,21 +1,34 @@
-﻿using Dapper;   
+﻿using Dapper;
+
 namespace Student_Internship_Placement_Tracker.Data;
 
 public class DbQueries
 {
-    
     private readonly IDbConnectionProvider _dbConnectionProvider;
+    private readonly ILogger<DbQueries> _logger;
 
-    public DbQueries (IDbConnectionProvider dbConnectionProvider)
+    public DbQueries(IDbConnectionProvider dbConnectionProvider, ILogger<DbQueries> logger)
     {
-        _dbConnectionProvider = _dbConnectionProvider;
+        _dbConnectionProvider = dbConnectionProvider;
+        _logger = logger;
     }
 
     public async Task InitializeAsync()
     {
-        using var connection = _dbConnectionProvider.CreateConnection();
-        await connection.ExecuteAsync(CreateStudentTable);
-
+        try
+        {
+            await using var connection = _dbConnectionProvider.CreateConnection();
+            await connection.OpenAsync();
+            await connection.ExecuteAsync(CreateStudentTable);
+            _logger.LogInformation("Student database initialized successfully.");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to initialize the student database.");
+            throw new InvalidOperationException(
+                "Could not initialize the student database. Verify ConnectionStrings:DefaultConnection and that PostgreSQL is reachable.",
+                ex);
+        }
     }
 
     public const string CreateStudentTable = @"create table if not exists students  (
@@ -41,4 +54,24 @@ public class DbQueries
     guardianphone varchar(15),
     photopath varchar(500)
 )";
+
+    public const string CreateFacultyTable = @"CREATE TABLE IF NOT EXISTS faculty
+(
+    id     int generated always as identity primary key,
+    name   varchar(50),
+    status int not null default 1
+)";
+
+    public const string CreateProgramTable = @"create TABLE IF NOT EXISTS program
+(
+    id        int generated always as identity primary key,
+    name      varchar(50),
+    facultyid int not null,
+    status    int not null default 1,
+
+    constraint fk_faculty_id
+        foreign key (facultyid)
+            references faculty (id)
+)";
+
 }

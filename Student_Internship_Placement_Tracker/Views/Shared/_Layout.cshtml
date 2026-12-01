@@ -23,6 +23,10 @@
     var dashboardClass = navClass("Home", "Index");
     var createClass = navClass("Student", "Create");
     var reportClass = navClass("Student", "Report");
+    var facultyCreateClass = navClass("Faculty", "Create");
+    var facultyReportClass = navClass("Faculty", "Report");
+    var programmeCreateClass = navClass("AcademicProgramme", "Create");
+    var programmeReportClass = navClass("AcademicProgramme", "Report");
 }
 
 <div class="app-shell">
@@ -44,6 +48,22 @@
             </a>
             <a class="@reportClass" asp-area="" asp-controller="Student" asp-action="Report">
                 <span class="nav-dot"></span>Student Report
+            </a>
+
+            <span class="nav-group-label">Faculty</span>
+            <a class="@facultyCreateClass" asp-area="" asp-controller="Faculty" asp-action="Create">
+                <span class="nav-dot"></span>Create Faculty
+            </a>
+            <a class="@facultyReportClass" asp-area="" asp-controller="Faculty" asp-action="Report">
+                <span class="nav-dot"></span>Faculty Report
+            </a>
+
+            <span class="nav-group-label">Academic Programmes</span>
+            <a class="@programmeCreateClass" asp-area="" asp-controller="AcademicProgramme" asp-action="Create">
+                <span class="nav-dot"></span>Create Programme
+            </a>
+            <a class="@programmeReportClass" asp-area="" asp-controller="AcademicProgramme" asp-action="Report">
+                <span class="nav-dot"></span>Programme Report
             </a>
         </nav>
 

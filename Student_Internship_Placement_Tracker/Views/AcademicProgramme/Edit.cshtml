@@ -1,0 +1,68 @@
+@model AcademicProgrammeModel
+@using System.Collections.Generic
+@using System.Linq
+@using System.Threading.Tasks
+@{
+    ViewData["Title"] = "Edit Academic Programme";
+
+    var facultySource = ViewBag.Faculties;
+    IEnumerable<AcademicProgrammeModel> faculties;
+
+    if (facultySource is IEnumerable<AcademicProgrammeModel> facultyList)
+    {
+        faculties = facultyList;
+    }
+    else if (facultySource is Task<IEnumerable<AcademicProgrammeModel>> facultyTask)
+    {
+        faculties = facultyTask.GetAwaiter().GetResult();
+    }
+    else
+    {
+        faculties = new List<AcademicProgrammeModel>();
+    }
+
+    var currentFaculty = faculties.FirstOrDefault(faculty => faculty.facultyid == Model.facultyid);
+    var currentFacultyName = currentFaculty?.FacultyName ?? Model.FacultyName;
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-md-8 col-lg-6">
+        <section class="content-card">
+            <h1 class="page-title mb-4">Edit Academic Programme</h1>
+
+            <form asp-area="" asp-controller="AcademicProgramme" asp-action="Edit" method="post">
+                <input type="hidden" asp-for="id"/>
+                <input type="hidden" asp-for="FacultyName"/>
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                <div class="field">
+                    <label asp-for="name">Programme Name <span class="required">*</span></label>
+                    <input asp-for="name" class="form-control" maxlength="50" autocomplete="off" placeholder="Enter programme name" required/>
+                    <span asp-validation-for="name" class="field-validation-error"></span>
+                </div>
+
+                <div class="field mt-3">
+                    <label asp-for="facultyid">Faculty <span class="required">*</span></label>
+                    <select asp-for="facultyid" class="form-select" required>
+                        <option value="@Model.facultyid">@currentFacultyName</option>
+                        @foreach (var faculty in faculties.Where(faculty => faculty.facultyid != Model.facultyid))
+                        {
+                            <option value="@faculty.facultyid">@faculty.FacultyName</option>
+                        }
+                    </select>
+                    <span class="field-hint">Select another faculty to reassign this programme.</span>
+                    <span asp-validation-for="facultyid" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a asp-area="" asp-controller="AcademicProgramme" asp-action="Report" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

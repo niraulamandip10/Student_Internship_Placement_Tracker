@@ -1,0 +1,105 @@
+﻿@model IEnumerable<FacultyModel>
+@{
+    ViewData["Title"] = "Faculty Report";
+    var faculties = Model.ToList();
+    var activeCount = faculties.Count(faculty => faculty.status == Status.Active);
+    var inactiveCount = faculties.Count(faculty => faculty.status == Status.Inactive);
+}
+
+<div class="page-heading">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+        <span>/</span>
+        <span>Faculty</span>
+        <span>/</span>
+        <span>Report</span>
+    </nav>
+    <h1 class="page-title">Faculty Report</h1>
+    <p class="page-subtitle">Review faculty members and manage their account status.</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="page-alert page-alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="page-alert page-alert-error">@TempData["Error"]</div>
+}
+
+<div class="summary-grid">
+    <div class="summary-card">
+        <div class="summary-label">Total Faculty</div>
+        <div class="summary-value">@faculties.Count</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Active</div>
+        <div class="summary-value">@activeCount</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Inactive</div>
+        <div class="summary-value">@inactiveCount</div>
+    </div>
+</div>
+
+<section class="content-card table-card">
+    <div class="table-toolbar">
+        <span class="table-toolbar-title">Faculty Records</span>
+        <a asp-area="" asp-controller="Faculty" asp-action="Create" class="btn btn-primary">Create Faculty</a>
+    </div>
+
+    @if (!faculties.Any())
+    {
+        <div class="empty-state">
+            <strong>No faculty found</strong>
+            <span>Add a new faculty member to see them listed here.</span>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Faculty</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var faculty in faculties)
+                {
+                    var statusBadge = faculty.status == Status.Active ? "badge-soft-success" : "badge-soft-danger";
+                    <tr>
+                        <td>
+                            <div class="cell-primary">@faculty.name</div>
+                            <div class="cell-secondary">ID: @faculty.id</div>
+                        </td>
+                        <td>
+                            <span class="@statusBadge">@faculty.status</span>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a asp-area="" asp-controller="Faculty" asp-action="Edit" asp-route-id="@faculty.id" class="btn btn-secondary btn-sm">Edit</a>
+                                <form asp-area="" asp-controller="Faculty" asp-action="Activate" method="post">
+                                    <input type="hidden" name="id" value="@faculty.id"/>
+                                    <button type="submit" class="btn btn-primary btn-sm">Activate</button>
+                                </form>
+                                <form asp-area="" asp-controller="Faculty" asp-action="Deactivate" method="post">
+                                    <input type="hidden" name="id" value="@faculty.id"/>
+                                    <button type="submit" class="btn btn-secondary btn-sm">Deactivate</button>
+                                </form>
+                                <form asp-area="" asp-controller="Faculty" asp-action="Delete" method="post">
+                                    <input type="hidden" name="id" value="@faculty.id"/>
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

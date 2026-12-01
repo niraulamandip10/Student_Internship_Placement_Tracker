@@ -1,0 +1,61 @@
+﻿@model AcademicProgrammeModel
+@using System.Collections.Generic
+@using System.Threading.Tasks
+@{
+    ViewData["Title"] = "Create Academic Programme";
+
+    var facultySource = ViewBag.Faculties;
+    IEnumerable<AcademicProgrammeModel> faculties;
+
+    if (facultySource is IEnumerable<AcademicProgrammeModel> facultyList)
+    {
+        faculties = facultyList;
+    }
+    else if (facultySource is Task<IEnumerable<AcademicProgrammeModel>> facultyTask)
+    {
+        faculties = facultyTask.GetAwaiter().GetResult();
+    }
+    else
+    {
+        faculties = new List<AcademicProgrammeModel>();
+    }
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-12 col-md-8 col-lg-6">
+        <section class="content-card">
+            <h1 class="page-title mb-4">Create Academic Programme</h1>
+
+            <form asp-area="" asp-controller="AcademicProgramme" asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                <div class="field">
+                    <label asp-for="name">Programme Name <span class="required">*</span></label>
+                    <input asp-for="name" class="form-control" maxlength="50" autocomplete="off" placeholder="Enter programme name" required/>
+                    <span asp-validation-for="name" class="field-validation-error"></span>
+                </div>
+
+                <div class="field mt-3">
+                    <label asp-for="facultyid">Faculty <span class="required">*</span></label>
+                    <select asp-for="facultyid" class="form-select" required>
+                        <option value="">Select faculty</option>
+                        @foreach (var faculty in faculties)
+                        {
+                            <option value="@faculty.facultyid">@faculty.FacultyName</option>
+                        }
+                    </select>
+                    <span asp-validation-for="facultyid" class="field-validation-error"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Academic Programme</button>
+                    <a asp-area="" asp-controller="AcademicProgramme" asp-action="Report" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

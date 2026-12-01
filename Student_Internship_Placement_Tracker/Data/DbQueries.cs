@@ -20,6 +20,8 @@ public class DbQueries
             await using var connection = _dbConnectionProvider.CreateConnection();
             await connection.OpenAsync();
             await connection.ExecuteAsync(CreateStudentTable);
+            await connection.ExecuteAsync(CreateFacultyTable);
+            await connection.ExecuteAsync(CreateAcademicProgrammeTable);
             _logger.LogInformation("Student database initialized successfully.");
         }
         catch (Exception ex)
@@ -62,7 +64,7 @@ public class DbQueries
     status int not null default 1
 )";
 
-    public const string CreateProgramTable = @"create TABLE IF NOT EXISTS program
+    public const string CreateAcademicProgrammeTable = @"create TABLE IF NOT EXISTS academicprogramme
 (
     id        int generated always as identity primary key,
     name      varchar(50),

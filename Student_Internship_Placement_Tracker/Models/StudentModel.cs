@@ -75,4 +75,9 @@ public class StudentModel
 
     [StringLength(500)]
     public string? PhotoPath { get; set; }
+    
+    public string? Faculty  { get; set; } 
+    public int? FacultyId { get; set; }
+    public string? AcademicProgramme { get; set; }
+    public int?  AcademicProgrammeId { get; set; }
 }

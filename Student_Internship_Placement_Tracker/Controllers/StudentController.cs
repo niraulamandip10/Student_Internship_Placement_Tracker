@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Npgsql;
 using Student_Internship_Placement_Tracker.Data;
 using Student_Internship_Placement_Tracker.Models;
@@ -24,9 +25,30 @@ public class StudentController : Controller
         _logger = logger;
     }
 
-    public IActionResult Create()
+    public async Task< IActionResult> Create()
     {
-        return View();
+        var connection = _dbConnectionProvider.CreateConnection();
+        
+        var getfacultydetails = "select f.id as FacultyId , f.name as FacultyName , a.id as AcademicProgrammeId,a.name as AcademicProgramme from faculty f left join public.academicprogramme a on f.id = a.facultyid";
+         
+      var result= await connection.QueryAsync<StudentModel>(getfacultydetails);
+      
+      var faculty = result.GroupBy(x => x.FacultyId).Select(x =>  new SelectListItem
+      {
+          Value = x.Key.ToString(),
+          Text = x.First().Faculty.ToString()
+      }).ToList();
+      ViewBag.faculty = faculty;
+
+      var programme = result.Where(x => x.AcademicProgrammeId.HasValue).Select(x => new SelectListItem
+      {
+          Value = x.AcademicProgrammeId.ToString(),
+          Text = x.AcademicProgramme.ToString()
+      }).ToList();
+    ViewBag.programme = programme;
+       
+        
+        return View(new StudentModel());
     }
 
     [HttpPost]

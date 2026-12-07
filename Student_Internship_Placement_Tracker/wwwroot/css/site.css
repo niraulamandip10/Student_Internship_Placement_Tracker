@@ -749,3 +749,198 @@ textarea.form-control {
         padding: 16px;
     }
 }
+
+/* Student report: eye action, drawer and detail card */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--card-bg);
+    color: var(--royal);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(37, 99, 235, 0.08);
+    border-color: var(--royal);
+}
+
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.table-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.student-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.student-drawer-overlay[hidden] {
+    display: none;
+}
+
+.student-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 61;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, 100%);
+    height: 100vh;
+    background: var(--card-bg);
+    box-shadow: -8px 0 24px rgba(15, 23, 42, 0.16);
+    transform: translateX(100%);
+    transition: transform 0.22s ease-in-out;
+}
+
+.student-drawer.open {
+    transform: translateX(0);
+}
+
+.student-drawer-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.student-drawer-close:hover {
+    background: var(--border);
+    color: var(--text-primary);
+}
+
+.student-drawer-body {
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.drawer-loading {
+    padding: 24px 0;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.student-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.student-avatar-wrap {
+    flex: 0 0 auto;
+}
+
+.student-avatar,
+.student-avatar-photo {
+    width: 84px;
+    height: 84px;
+    border-radius: 999px;
+    object-fit: cover;
+}
+
+.student-avatar-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.student-card-title h3 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.student-id {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.student-detail-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 0;
+}
+
+.student-detail {
+    margin: 0;
+}
+
+.student-detail dt {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.student-detail dd {
+    margin: 2px 0 0;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.student-detail dd a {
+    word-break: break-word;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.skill-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--royal);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-card-photo-link {
+    display: inline-block;
+    margin-top: 18px;
+}
+
+@media (max-width: 575.98px) {
+    .student-drawer {
+        width: 100%;
+    }
+}

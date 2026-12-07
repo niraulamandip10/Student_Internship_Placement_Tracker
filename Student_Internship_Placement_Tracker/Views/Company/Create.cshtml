@@ -1,0 +1,174 @@
+﻿@model CompanyModel
+@{
+    ViewData["Title"] = "Create Company";
+}
+
+<div class="page-heading">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+        <span>/</span>
+        <span>Companies</span>
+        <span>/</span>
+        <span>Create</span>
+    </nav>
+    <h1 class="page-title">Create Company</h1>
+    <p class="page-subtitle">Add company details, contact information, and primary contact person for placement coordination.</p>
+</div>
+
+<form asp-area="" asp-controller="Company" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+    <section class="content-card section-card">
+        <h2 class="section-title">Company Information</h2>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="CompanyName">Company Name <span class="required">*</span></label>
+                <input asp-for="CompanyName" class="form-control" placeholder="Enter company name" />
+                <span asp-validation-for="CompanyName" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Industry">Industry <span class="required">*</span></label>
+                <input asp-for="Industry" class="form-control" placeholder="e.g. Software, Finance" />
+                <span asp-validation-for="Industry" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="CompanyType">Company Type <span class="required">*</span></label>
+                <input asp-for="CompanyType" class="form-control" placeholder="e.g. Private, Startup" />
+                <span asp-validation-for="CompanyType" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="EstablishmentDate">Establishment Date</label>
+                <input asp-for="EstablishmentDate" class="form-control" type="date" />
+                <span asp-validation-for="EstablishmentDate" class="field-validation-error"></span>
+            </div>
+
+            <div class="field full">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" class="form-control" placeholder="Brief description of the company"></textarea>
+                <span asp-validation-for="Description" class="field-validation-error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-card section-card">
+        <h2 class="section-title">Contact & Location</h2>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Email">Email <span class="required">*</span></label>
+                <input asp-for="Email" class="form-control" type="email" placeholder="company@example.com" />
+                <span asp-validation-for="Email" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Phone">Phone <span class="required">*</span></label>
+                <input asp-for="Phone" class="form-control" type="tel" placeholder="Enter phone number" />
+                <span asp-validation-for="Phone" class="field-validation-error"></span>
+            </div>
+
+            <div class="field full">
+                <label asp-for="Address">Address <span class="required">*</span></label>
+                <textarea asp-for="Address" class="form-control" placeholder="Enter full address"></textarea>
+                <span asp-validation-for="Address" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="City">City</label>
+                <input asp-for="City" class="form-control" placeholder="Enter city" />
+                <span asp-validation-for="City" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="District">District</label>
+                <input asp-for="District" class="form-control" placeholder="Enter district" />
+                <span asp-validation-for="District" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="State">State</label>
+                <input asp-for="State" class="form-control" placeholder="Enter state" />
+                <span asp-validation-for="State" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Country">Country</label>
+                <input asp-for="Country" class="form-control" placeholder="Enter country" />
+                <span asp-validation-for="Country" class="field-validation-error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-card section-card">
+        <h2 class="section-title">Online Presence</h2>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="OfficialWebsite">Official Website <span class="required">*</span></label>
+                <input asp-for="OfficialWebsite" class="form-control" type="url" placeholder="https://www.company.com" />
+                <span asp-validation-for="OfficialWebsite" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="LinkedIn">LinkedIn</label>
+                <input asp-for="LinkedIn" class="form-control" type="url" placeholder="https://linkedin.com/company/name" />
+                <span asp-validation-for="LinkedIn" class="field-validation-error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-card section-card">
+        <h2 class="section-title">Primary Contact Person</h2>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="ContactPerson">Contact Person <span class="required">*</span></label>
+                <input asp-for="ContactPerson" class="form-control" placeholder="Enter contact person name" />
+                <span asp-validation-for="ContactPerson" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="ContactPersonDesignation">Designation</label>
+                <input asp-for="ContactPersonDesignation" class="form-control" placeholder="e.g. HR Manager" />
+                <span asp-validation-for="ContactPersonDesignation" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="ContactPersonEmail">Contact Email <span class="required">*</span></label>
+                <input asp-for="ContactPersonEmail" class="form-control" type="email" placeholder="contact@example.com" />
+                <span asp-validation-for="ContactPersonEmail" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="ContactPersonPhone">Contact Phone <span class="required">*</span></label>
+                <input asp-for="ContactPersonPhone" class="form-control" type="tel" placeholder="Enter contact phone" />
+                <span asp-validation-for="ContactPersonPhone" class="field-validation-error"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-card section-card">
+        <h2 class="section-title">Account Status</h2>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Status">Status</label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<Status>()" class="form-select"></select>
+                <span asp-validation-for="Status" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="VerificationStatus">Verification Status</label>
+                <select asp-for="VerificationStatus" asp-items="Html.GetEnumSelectList<VerificationStatus>()" class="form-select"></select>
+                <span asp-validation-for="VerificationStatus" class="field-validation-error"></span>
+            </div>
+        </div>
+    </section>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Company</button>
+        <a asp-area="" asp-controller="Company" asp-action="Report" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

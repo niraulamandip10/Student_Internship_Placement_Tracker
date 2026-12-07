@@ -70,6 +70,7 @@
                     <th>Status</th>
                     <th>Verification</th>
                     <th>Registered</th>
+                    <th>Actions</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -107,6 +108,42 @@
                         <td><span class="@statusBadge">@company.Status</span></td>
                         <td><span class="@verificationBadge">@company.VerificationStatus</span></td>
                         <td>@company.RecDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a asp-area="" asp-controller="Company" asp-action="Edit" asp-route-id="@company.Id" class="btn btn-secondary btn-sm">Edit</a>
+
+                                @if (company.Status == Status.Active)
+                                {
+                                    <form asp-area="" asp-controller="Company" asp-action="Deactivate" method="post">
+                                        <input type="hidden" name="id" value="@company.Id"/>
+                                        <button type="submit" class="btn btn-secondary btn-sm">Deactivate</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-area="" asp-controller="Company" asp-action="Activate" method="post">
+                                        <input type="hidden" name="id" value="@company.Id"/>
+                                        <button type="submit" class="btn btn-primary btn-sm">Activate</button>
+                                    </form>
+                                }
+
+                                @if (company.VerificationStatus != VerificationStatus.Verified)
+                                {
+                                    <form asp-area="" asp-controller="Company" asp-action="Verify" method="post">
+                                        <input type="hidden" name="id" value="@company.Id"/>
+                                        <button type="submit" class="btn btn-primary btn-sm">Verify</button>
+                                    </form>
+                                }
+
+                                @if (company.VerificationStatus != VerificationStatus.Rejected)
+                                {
+                                    <form asp-area="" asp-controller="Company" asp-action="Reject" method="post">
+                                        <input type="hidden" name="id" value="@company.Id"/>
+                                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
                     </tr>
                 }
                 </tbody>

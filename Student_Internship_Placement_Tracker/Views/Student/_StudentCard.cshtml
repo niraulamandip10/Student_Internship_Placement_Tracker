@@ -1,0 +1,127 @@
+@model StudentModel
+@{
+    var nameParts = new[] { Model.FirstName, Model.MiddleName, Model.LastName }
+        .Where(part => !string.IsNullOrWhiteSpace(part));
+    var fullName = string.Join(" ", nameParts);
+
+    var firstInitial = string.IsNullOrWhiteSpace(Model.FirstName) ? string.Empty : Model.FirstName.Trim()[..1];
+    var lastInitial = string.IsNullOrWhiteSpace(Model.LastName) ? string.Empty : Model.LastName.Trim()[..1];
+    var initials = (firstInitial + lastInitial).ToUpperInvariant();
+    if (string.IsNullOrWhiteSpace(initials))
+    {
+        initials = "?";
+    }
+
+    var statusBadge = Model.Status == Status.Active ? "badge-soft-success" : "badge-soft-danger";
+
+    var skills = string.IsNullOrWhiteSpace(Model.Skills)
+        ? new List<string>()
+        : Model.Skills.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+}
+
+<div class="student-card">
+    <div class="student-card-header">
+        <div class="student-avatar-wrap">
+            @if (!string.IsNullOrWhiteSpace(Model.ResumePath))
+            {
+                <img class="student-avatar-photo" src="@Model.ResumePath" alt="Photo of @fullName"/>
+            }
+            else
+            {
+                <span class="student-avatar student-avatar-initials">@initials</span>
+            }
+        </div>
+        <div class="student-card-title">
+            <h3>@fullName</h3>
+            <span class="@statusBadge">@Model.Status</span>
+            <div class="student-id">Reg No: @Model.RegistrationNumber &middot; Batch @Model.Batch</div>
+        </div>
+    </div>
+
+    <dl class="student-detail-list">
+        <div class="student-detail">
+            <dt>Faculty</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.Faculty) ? "-" : Model.Faculty)</dd>
+        </div>
+        <div class="student-detail">
+            <dt>Academic Programme</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.AcademicProgramme) ? "-" : Model.AcademicProgramme)</dd>
+        </div>
+        <div class="student-detail">
+            <dt>Gender / Age</dt>
+            <dd>@Model.Gender &middot; @Model.Age years</dd>
+        </div>
+        <div class="student-detail">
+            <dt>Date of Birth</dt>
+            <dd>@Model.DateOfBirth.ToString("yyyy-MM-dd")</dd>
+        </div>
+        <div class="student-detail">
+            <dt>Email</dt>
+            <dd>
+                @if (string.IsNullOrWhiteSpace(Model.Email))
+                {
+                    <span>-</span>
+                }
+                else
+                {
+                    <a href="mailto:@Model.Email">@Model.Email</a>
+                }
+            </dd>
+        </div>
+        <div class="student-detail">
+            <dt>Phone</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "-" : Model.PhoneNumber)</dd>
+        </div>
+        <div class="student-detail">
+            <dt>Address</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.Address) ? "-" : Model.Address)</dd>
+        </div>
+        <div class="student-detail">
+            <dt>Guardian</dt>
+            <dd>
+                @(string.IsNullOrWhiteSpace(Model.GuardianName) ? "-" : Model.GuardianName)
+                @if (!string.IsNullOrWhiteSpace(Model.GuardianPhone))
+                {
+                    <text> &middot; @Model.GuardianPhone</text>
+                }
+            </dd>
+        </div>
+        <div class="student-detail">
+            <dt>Skills</dt>
+            <dd>
+                @if (skills.Count == 0)
+                {
+                    <span>-</span>
+                }
+                else
+                {
+                    <div class="skill-tags">
+                        @foreach (var skill in skills)
+                        {
+                            <span class="skill-tag">@skill</span>
+                        }
+                    </div>
+                }
+            </dd>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.GithubUrl))
+        {
+            <div class="student-detail">
+                <dt>GitHub</dt>
+                <dd><a href="@Model.GithubUrl" target="_blank" rel="noopener">@Model.GithubUrl</a></dd>
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.LinkedinUrl))
+        {
+            <div class="student-detail">
+                <dt>LinkedIn</dt>
+                <dd><a href="@Model.LinkedinUrl" target="_blank" rel="noopener">@Model.LinkedinUrl</a></dd>
+            </div>
+        }
+    </dl>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ResumePath))
+    {
+        <a class="btn btn-secondary student-card-photo-link" href="@Model.ResumePath" target="_blank" rel="noopener">View full photo</a>
+    }
+</div>

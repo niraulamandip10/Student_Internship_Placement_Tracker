@@ -83,6 +83,29 @@
                 <input asp-for="Batch" class="form-control" type="number" min="1900" max="2100" placeholder="e.g. 2026"/>
                 <span asp-validation-for="Batch" class="field-validation-error"></span>
             </div>
+
+            <div class="field">
+                <label asp-for="FacultyId">Faculty</label>
+                <select asp-for="FacultyId" asp-items="(IEnumerable<SelectListItem>)ViewBag.Faculties" class="form-select" id="FacultyId">
+                    <option value="">Select faculty</option>
+                </select>
+                <span asp-validation-for="FacultyId" class="field-validation-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="AcademicProgrammeId">Academic Programme</label>
+                <select asp-for="AcademicProgrammeId" class="form-select" id="AcademicProgrammeId" data-selected="@Model.AcademicProgrammeId">
+                    <option value="">Select academic programme</option>
+                    @if (ViewBag.Programmes is IEnumerable<AcademicProgrammeModel> programmes)
+                    {
+                        foreach (var programme in programmes)
+                        {
+                            <option value="@programme.id" data-faculty-id="@programme.facultyid" selected="@(Model.AcademicProgrammeId == programme.id ? "selected" : null)">@programme.name</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="AcademicProgrammeId" class="field-validation-error"></span>
+            </div>
         </div>
     </section>
 
@@ -147,14 +170,14 @@
             </div>
 
             <div class="field full">
-                <label asp-for="ResumeFile">Resume / CV (PDF)</label>
+                <label asp-for="ResumeFile">Photo</label>
                 <label class="dropzone" for="ResumeFile" id="resumeDropzone">
-                    <span class="dropzone-mark">PDF</span>
-                    <strong>Drag and drop your resume here</strong>
-                    <span class="field-hint">or click to browse &middot; PDF only, max 5 MB</span>
+                    <span class="dropzone-mark">IMG</span>
+                    <strong>Drag and drop the student photo here</strong>
+                    <span class="field-hint">or click to browse &middot; JPG, PNG or WebP, max 2 MB</span>
                     <span class="dropzone-name" id="resumeName"></span>
                 </label>
-                <input asp-for="ResumeFile" type="file" accept="application/pdf,.pdf" class="visually-hidden"/>
+                <input asp-for="ResumeFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" class="visually-hidden"/>
                 <span asp-validation-for="ResumeFile" class="field-validation-error"></span>
             </div>
         </div>
@@ -168,4 +191,43 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial"/>
+    <script>
+        (function () {
+            var facultySelect = document.getElementById("FacultyId");
+            var programmeSelect = document.getElementById("AcademicProgrammeId");
+            if (!facultySelect || !programmeSelect) return;
+
+            var allOptions = Array.prototype.slice.call(programmeSelect.querySelectorAll("option[data-faculty-id]"));
+
+            function filterProgrammes() {
+                var facultyId = facultySelect.value;
+                var selectedProgramme = programmeSelect.value || programmeSelect.dataset.selected || "";
+
+                programmeSelect.innerHTML = "";
+                var placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "Select academic programme";
+                programmeSelect.appendChild(placeholder);
+
+                allOptions.forEach(function (option) {
+                    if (!facultyId || option.dataset.facultyId === facultyId) {
+                        var clone = option.cloneNode(true);
+                        clone.selected = clone.value === selectedProgramme;
+                        programmeSelect.appendChild(clone);
+                    }
+                });
+
+                if (programmeSelect.value !== selectedProgramme) {
+                    programmeSelect.value = "";
+                }
+            }
+
+            facultySelect.addEventListener("change", function () {
+                programmeSelect.dataset.selected = "";
+                filterProgrammes();
+            });
+
+            filterProgrammes();
+        })();
+    </script>
 }

@@ -65,8 +65,9 @@
                     <th>Gender</th>
                     <th>Status</th>
                     <th>Skills</th>
-                    <th>Resume</th>
+                    <th>Photo</th>
                     <th>Registered</th>
+                    <th>View</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -90,14 +91,30 @@
                         <td>
                             @if (string.IsNullOrWhiteSpace(student.ResumePath))
                             {
-                                <span class="cell-secondary">No file</span>
+                                <span class="cell-secondary">-</span>
                             }
                             else
                             {
-                                <a href="@student.ResumePath" target="_blank" rel="noopener">View</a>
+                                <a href="@student.ResumePath" target="_blank" rel="noopener">
+                                    <img src="@student.ResumePath" alt="Photo of @student.FirstName @student.LastName" class="table-thumb"/>
+                                </a>
                             }
                         </td>
                         <td>@student.RecDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <button type="button"
+                                    class="icon-btn"
+                                    data-details-url="@Url.Action("Details", "Student", new { id = student.Id })"
+                                    title="View student card"
+                                    aria-label="View student card">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </td>
                     </tr>
                 }
                 </tbody>
@@ -105,3 +122,55 @@
         </div>
     }
 </section>
+
+<div class="student-drawer-overlay" id="studentDrawerOverlay" hidden></div>
+<aside class="student-drawer" id="studentDrawer" aria-hidden="true" aria-label="Student card">
+    <button type="button" class="student-drawer-close" id="studentDrawerClose" aria-label="Close">&times;</button>
+    <div class="student-drawer-body" id="studentDrawerBody"></div>
+</aside>
+
+@section Scripts {
+    <script>
+        (function () {
+            var drawer = document.getElementById("studentDrawer");
+            var overlay = document.getElementById("studentDrawerOverlay");
+            var body = document.getElementById("studentDrawerBody");
+            var closeBtn = document.getElementById("studentDrawerClose");
+            if (!drawer || !overlay || !body || !closeBtn) return;
+
+            function openDrawer() {
+                overlay.hidden = false;
+                drawer.classList.add("open");
+                drawer.setAttribute("aria-hidden", "false");
+            }
+
+            function closeDrawer() {
+                drawer.classList.remove("open");
+                drawer.setAttribute("aria-hidden", "true");
+                overlay.hidden = true;
+            }
+
+            document.querySelectorAll(".icon-btn[data-details-url]").forEach(function (button) {
+                button.addEventListener("click", async function () {
+                    var url = button.getAttribute("data-details-url");
+                    body.innerHTML = '<p class="drawer-loading">Loading&hellip;</p>';
+                    openDrawer();
+
+                    try {
+                        var response = await fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+                        if (!response.ok) throw new Error("Request failed");
+                        body.innerHTML = await response.text();
+                    } catch (error) {
+                        body.innerHTML = '<p class="drawer-loading">Unable to load the student card.</p>';
+                    }
+                });
+            });
+
+            overlay.addEventListener("click", closeDrawer);
+            closeBtn.addEventListener("click", closeDrawer);
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closeDrawer();
+            });
+        })();
+    </script>
+}

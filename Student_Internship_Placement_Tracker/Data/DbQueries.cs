@@ -19,10 +19,10 @@ public class DbQueries
         {
             await using var connection = _dbConnectionProvider.CreateConnection();
             await connection.OpenAsync();
-            await connection.ExecuteAsync(CreateStudentTable);
             await connection.ExecuteAsync(CreateFacultyTable);
             await connection.ExecuteAsync(CreateAcademicProgrammeTable);
-            _logger.LogInformation("Student database initialized successfully.");
+            await connection.ExecuteAsync(CreateStudentTable);
+            await  connection.ExecuteAsync(createCompanyTable);
         }
         catch (Exception ex)
         {
@@ -54,7 +54,12 @@ public class DbQueries
     resumepath varchar(500),
     guardianname varchar(150),
     guardianphone varchar(15),
-    photopath varchar(500)
+    photopath varchar(500),
+    academicprogrammeid int not null,
+    
+    constraint fk_Academicprogramme_id
+    foreign key (academicprogrammeid)
+    references academicprogramme(id)   
 )";
 
     public const string CreateFacultyTable = @"CREATE TABLE IF NOT EXISTS faculty
@@ -76,4 +81,35 @@ public class DbQueries
             references faculty (id)
 )";
 
+    public const string createCompanyTable = @"create table if not exists company (
+                                         id int generated always as identity primary key,
+
+                                         companyname varchar(150) not null,
+                                         industry varchar(100) not null,
+                                         companytype varchar(100) not null,
+                                         description text,
+                                         establishmentdate date,
+
+                                         email varchar(255) not null,
+                                         phone varchar(20) not null,
+
+                                         address text not null,
+                                         country varchar(100),
+                                         state varchar(100),
+                                         district varchar(100),
+                                         city varchar(100),
+
+                                         officialwebsite varchar(500) not null,
+                                         linkedin varchar(500),
+
+                                         status int not null default 1,
+                                         verificationstatus int not null default 2,
+
+                                         recdate timestamp without time zone not null default now(),
+
+                                         contactperson varchar(150) not null,
+                                         contactpersonemail varchar(300) not null,
+                                         contactpersonphone varchar(20) not null,
+                                         contactpersondesignation varchar(100)
+)";
 }

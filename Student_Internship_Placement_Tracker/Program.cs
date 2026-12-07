@@ -30,7 +30,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles(new StaticFileOptions
 {
-    FileProvider = new PhysicalFileProvider(uploadSettings.ResumeRoot),
+    FileProvider = new PhysicalFileProvider(uploadSettings.PhotoRoot),
     RequestPath = UploadSettings.RequestPath
 });
 app.UseRouting();

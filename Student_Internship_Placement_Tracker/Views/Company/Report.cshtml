@@ -1,0 +1,116 @@
+﻿@model IEnumerable<CompanyModel>
+@{
+    ViewData["Title"] = "Company Report";
+    var companies = Model?.ToList() ?? new List<CompanyModel>();
+    var activeCount = companies.Count(c => c.Status == Status.Active);
+    var verifiedCount = companies.Count(c => c.VerificationStatus == VerificationStatus.Verified);
+}
+
+<div class="page-heading">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+        <span>/</span>
+        <span>Companies</span>
+        <span>/</span>
+        <span>Report</span>
+    </nav>
+    <h1 class="page-title">Company Report</h1>
+    <p class="page-subtitle">Review registered companies and their primary contact details.</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="page-alert page-alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="page-alert page-alert-error">@TempData["Error"]</div>
+}
+
+<div class="summary-grid">
+    <div class="summary-card">
+        <div class="summary-label">Total Companies</div>
+        <div class="summary-value">@companies.Count</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Active</div>
+        <div class="summary-value">@activeCount</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Verified</div>
+        <div class="summary-value">@verifiedCount</div>
+    </div>
+</div>
+
+<section class="content-card table-card">
+    <div class="table-toolbar">
+        <span class="table-toolbar-title">Company Records</span>
+        <a asp-area="" asp-controller="Company" asp-action="Create" class="btn btn-primary">Create Company</a>
+    </div>
+
+    @if (!companies.Any())
+    {
+        <div class="empty-state">
+            <strong>No companies found</strong>
+            <span>Add a new company to see it listed here.</span>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Primary Contact</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Website</th>
+                    <th>Status</th>
+                    <th>Verification</th>
+                    <th>Registered</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var company in companies)
+                {
+                    var statusBadge = company.Status == Status.Active ? "badge-soft-success" : "badge-soft-danger";
+                    var verificationBadge = company.VerificationStatus switch
+                    {
+                        VerificationStatus.Verified => "badge-soft-success",
+                        VerificationStatus.Rejected => "badge-soft-danger",
+                        _ => "badge-soft-warning"
+                    };
+                    var location = string.Join(", ", new[] { company.City, company.Country }.Where(x => !string.IsNullOrWhiteSpace(x)));
+                    <tr>
+                        <td>
+                            <div class="cell-primary">@company.CompanyName</div>
+                            <div class="cell-secondary">@company.Industry @((!string.IsNullOrWhiteSpace(company.Industry) && !string.IsNullOrWhiteSpace(company.CompanyType)) ? "·" : "") @company.CompanyType</div>
+                        </td>
+                        <td>
+                            <div class="cell-primary">@company.ContactPerson</div>
+                            <div class="cell-secondary">@company.ContactPersonEmail</div>
+                        </td>
+                        <td>@company.Phone</td>
+                        <td>@(string.IsNullOrWhiteSpace(location) ? "-" : location)</td>
+                        <td>
+                            @if (string.IsNullOrWhiteSpace(company.OfficialWebsite))
+                            {
+                                <span class="cell-secondary">-</span>
+                            }
+                            else
+                            {
+                                <a href="@company.OfficialWebsite" target="_blank" rel="noopener">Visit</a>
+                            }
+                        </td>
+                        <td><span class="@statusBadge">@company.Status</span></td>
+                        <td><span class="@verificationBadge">@company.VerificationStatus</span></td>
+                        <td>@company.RecDate.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

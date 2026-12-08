@@ -3,7 +3,7 @@
     ViewData["Title"] = "Company Report";
     var companies = Model?.ToList() ?? new List<CompanyModel>();
     var activeCount = companies.Count(c => c.Status == Status.Active);
-    var verifiedCount = companies.Count(c => c.VerificationStatus == VerificationStatus.Verified);
+    var inactiveCount = companies.Count(c => c.Status == Status.Inactive);
 }
 
 <div class="page-heading">
@@ -15,7 +15,7 @@
         <span>Report</span>
     </nav>
     <h1 class="page-title">Company Report</h1>
-    <p class="page-subtitle">Review registered companies and their primary contact details.</p>
+    <p class="page-subtitle">Manage verified companies and their primary contact details.</p>
 </div>
 
 @if (TempData["Success"] != null)
@@ -38,22 +38,22 @@
         <div class="summary-value">@activeCount</div>
     </div>
     <div class="summary-card">
-        <div class="summary-label">Verified</div>
-        <div class="summary-value">@verifiedCount</div>
+        <div class="summary-label">Inactive</div>
+        <div class="summary-value">@inactiveCount</div>
     </div>
 </div>
 
 <section class="content-card table-card">
     <div class="table-toolbar">
-        <span class="table-toolbar-title">Company Records</span>
+        <span class="table-toolbar-title">Verified Company Records</span>
         <a asp-area="" asp-controller="Company" asp-action="Create" class="btn btn-primary">Create Company</a>
     </div>
 
     @if (!companies.Any())
     {
         <div class="empty-state">
-            <strong>No companies found</strong>
-            <span>Add a new company to see it listed here.</span>
+            <strong>No verified companies found</strong>
+            <span>Companies will appear here after they are verified.</span>
         </div>
     }
     else
@@ -68,7 +68,6 @@
                     <th>Location</th>
                     <th>Website</th>
                     <th>Status</th>
-                    <th>Verification</th>
                     <th>Registered</th>
                     <th>Actions</th>
                 </tr>
@@ -77,12 +76,6 @@
                 @foreach (var company in companies)
                 {
                     var statusBadge = company.Status == Status.Active ? "badge-soft-success" : "badge-soft-danger";
-                    var verificationBadge = company.VerificationStatus switch
-                    {
-                        VerificationStatus.Verified => "badge-soft-success",
-                        VerificationStatus.Rejected => "badge-soft-danger",
-                        _ => "badge-soft-warning"
-                    };
                     var location = string.Join(", ", new[] { company.City, company.Country }.Where(x => !string.IsNullOrWhiteSpace(x)));
                     <tr>
                         <td>
@@ -106,7 +99,6 @@
                             }
                         </td>
                         <td><span class="@statusBadge">@company.Status</span></td>
-                        <td><span class="@verificationBadge">@company.VerificationStatus</span></td>
                         <td>@company.RecDate.ToString("yyyy-MM-dd")</td>
                         <td>
                             <div class="d-flex flex-wrap gap-2">
@@ -124,22 +116,6 @@
                                     <form asp-area="" asp-controller="Company" asp-action="Activate" method="post">
                                         <input type="hidden" name="id" value="@company.Id"/>
                                         <button type="submit" class="btn btn-primary btn-sm">Activate</button>
-                                    </form>
-                                }
-
-                                @if (company.VerificationStatus != VerificationStatus.Verified)
-                                {
-                                    <form asp-area="" asp-controller="Company" asp-action="Verify" method="post">
-                                        <input type="hidden" name="id" value="@company.Id"/>
-                                        <button type="submit" class="btn btn-primary btn-sm">Verify</button>
-                                    </form>
-                                }
-
-                                @if (company.VerificationStatus != VerificationStatus.Rejected)
-                                {
-                                    <form asp-area="" asp-controller="Company" asp-action="Reject" method="post">
-                                        <input type="hidden" name="id" value="@company.Id"/>
-                                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
                                     </form>
                                 }
                             </div>

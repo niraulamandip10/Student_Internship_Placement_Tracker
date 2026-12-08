@@ -1,0 +1,133 @@
+﻿@model IEnumerable<CompanyModel>
+@{
+    ViewData["Title"] = "Company Verification Report";
+    var companies = Model?.ToList() ?? new List<CompanyModel>();
+    var pendingCount = companies.Count(c => c.VerificationStatus == VerificationStatus.NotVerified);
+    var rejectedCount = companies.Count(c => c.VerificationStatus == VerificationStatus.Rejected);
+}
+
+<div class="page-heading">
+    <nav class="breadcrumb" aria-label="breadcrumb">
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+        <span>/</span>
+        <span>Companies</span>
+        <span>/</span>
+        <span>Verification Report</span>
+    </nav>
+    <h1 class="page-title">Company Verification Report</h1>
+    <p class="page-subtitle">Review and verify company registrations before they appear in the company report.</p>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="page-alert page-alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="page-alert page-alert-error">@TempData["Error"]</div>
+}
+
+<div class="summary-grid">
+    <div class="summary-card">
+        <div class="summary-label">Pending Verification</div>
+        <div class="summary-value">@pendingCount</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Rejected</div>
+        <div class="summary-value">@rejectedCount</div>
+    </div>
+    <div class="summary-card">
+        <div class="summary-label">Total in Queue</div>
+        <div class="summary-value">@companies.Count</div>
+    </div>
+</div>
+
+<section class="content-card table-card">
+    <div class="table-toolbar">
+        <span class="table-toolbar-title">Verification Queue</span>
+        <a asp-area="" asp-controller="Company" asp-action="Create" class="btn btn-primary">Create Company</a>
+    </div>
+
+    @if (!companies.Any())
+    {
+        <div class="empty-state">
+            <strong>No companies pending verification</strong>
+            <span>New company registrations will appear here for review.</span>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Primary Contact</th>
+                    <th>Location</th>
+                    <th>Website</th>
+                    <th>Verification</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var company in companies)
+                {
+                    var verificationBadge = company.VerificationStatus switch
+                    {
+                        VerificationStatus.Verified => "badge-soft-success",
+                        VerificationStatus.Rejected => "badge-soft-danger",
+                        _ => "badge-soft-warning"
+                    };
+                    var location = string.Join(", ", new[] { company.City, company.Country }.Where(x => !string.IsNullOrWhiteSpace(x)));
+                    <tr>
+                        <td>
+                            <div class="cell-primary">@company.CompanyName</div>
+                            <div class="cell-secondary">@company.Industry @((!string.IsNullOrWhiteSpace(company.Industry) && !string.IsNullOrWhiteSpace(company.CompanyType)) ? "·" : "") @company.CompanyType</div>
+                        </td>
+                        <td>
+                            <div class="cell-primary">@company.ContactPerson</div>
+                            <div class="cell-secondary">@company.ContactPersonEmail</div>
+                        </td>
+                        <td>@(string.IsNullOrWhiteSpace(location) ? "-" : location)</td>
+                        <td>
+                            @if (string.IsNullOrWhiteSpace(company.OfficialWebsite))
+                            {
+                                <span class="cell-secondary">-</span>
+                            }
+                            else
+                            {
+                                <a href="@company.OfficialWebsite" target="_blank" rel="noopener">Visit</a>
+                            }
+                        </td>
+                        <td><span class="@verificationBadge">@company.VerificationStatus</span></td>
+                        <td>@company.RecDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a asp-area="" asp-controller="Company" asp-action="Edit" asp-route-id="@company.Id" class="btn btn-secondary btn-sm">Edit</a>
+
+                                @if (company.VerificationStatus != VerificationStatus.Verified)
+                                {
+                                    <form asp-area="" asp-controller="Company" asp-action="Verify" method="post">
+                                        <input type="hidden" name="id" value="@company.Id"/>
+                                        <button type="submit" class="btn btn-primary btn-sm">Verify</button>
+                                    </form>
+                                }
+
+                                @if (company.VerificationStatus != VerificationStatus.Rejected)
+                                {
+                                    <form asp-area="" asp-controller="Company" asp-action="Reject" method="post">
+                                        <input type="hidden" name="id" value="@company.Id"/>
+                                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

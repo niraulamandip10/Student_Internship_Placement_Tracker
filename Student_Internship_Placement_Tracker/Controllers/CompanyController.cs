@@ -75,7 +75,7 @@ public class CompanyController : Controller
         
         await connection.ExecuteAsync("update company set verificationstatus = 1 where id =@id",new { id });
         TempData["Success"] = "Company verified successfully";
-        return RedirectToAction("Report");
+        return RedirectToAction("VerificationReport");
     }
 
     [HttpPost]
@@ -85,7 +85,7 @@ public class CompanyController : Controller
         
         await connection.ExecuteAsync("update company set verificationstatus = 3 where id =@id", new { id });
         TempData["Success"] = "Company rejected successfully";
-        return RedirectToAction("Report");
+        return RedirectToAction("VerificationReport");
         
     }
 
@@ -105,11 +105,19 @@ public class CompanyController : Controller
     public async Task<IActionResult> Edit(int id ,CompanyModel company)
     {
         using var connection = _dbConnectionProvider.CreateConnection();
-        var edit = "Update company set companyname= @CompanyName, industry = @Industry,companytype = @CompanyType,description=@Description,establishmentdate = @EstablishmentDate,email = @Email,phone=@Phone,address=@Address,country = @Country,state=@State,district=@District,city=@City,officialwebsite = @OfficialWebsite,linkedin=@LinkedIn,contactperson=@ContactPerson,contactpersonemail=@ContactPersonEmail,contactpersonphone =@ContactPersonPhone,contactpersondesignation=@ContactPersonDesignation";
+        var edit = "Update company set companyname= @CompanyName, industry = @Industry,companytype = @CompanyType,description=@Description,establishmentdate = @EstablishmentDate,email = @Email,phone=@Phone,address=@Address,country = @Country,state=@State,district=@District,city=@City,officialwebsite = @OfficialWebsite,linkedin=@LinkedIn,contactperson=@ContactPerson,contactpersonemail=@ContactPersonEmail,contactpersonphone =@ContactPersonPhone,contactpersondesignation=@ContactPersonDesignation where id = @Id";
         company.Id = id;
-        await connection.QueryAsync(edit, company);
+        await connection.ExecuteAsync(edit, company);
         TempData["Success"] = "Company Edited Successfully";
         return RedirectToAction("Report");
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> VerificationReport()
+    {
+        var connection = _dbConnectionProvider.CreateConnection();
+        var getrep = await connection.QueryAsync<CompanyModel>("Select * from company where verificationstatus in (2,3)");
+        return View(getrep);
     }
     
     

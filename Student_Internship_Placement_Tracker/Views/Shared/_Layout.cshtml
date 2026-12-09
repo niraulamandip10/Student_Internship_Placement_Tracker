@@ -29,6 +29,7 @@
     var programmeReportClass = navClass("AcademicProgramme", "Report");
     var companyCreateClass = navClass("Company", "Create");
     var companyReportClass = navClass("Company", "Report");
+    var companyVerificationClass = navClass("Company", "VerificationReport");
 }
 
 <div class="app-shell">
@@ -74,6 +75,9 @@
             </a>
             <a class="@companyReportClass" asp-area="" asp-controller="Company" asp-action="Report">
                 <span class="nav-dot"></span>Company Report
+            </a>
+            <a class="@companyVerificationClass" asp-area="" asp-controller="Company" asp-action="VerificationReport">
+                <span class="nav-dot"></span>Verification Report
             </a>
         </nav>
 

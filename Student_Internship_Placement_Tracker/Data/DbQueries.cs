@@ -112,4 +112,31 @@ public class DbQueries
                                          contactpersonphone varchar(20) not null,
                                          contactpersondesignation varchar(100)
 )";
+
+    public const string CreateInternshipVacancyTable = @"create TABLE if not exists internshipvacancy
+(
+    id                 int generated always as identity primary key,
+    companyid          INT            NOT NULL,
+    academicprogramid  INT            NOT NULL,
+    title              VARCHAR(150)   NOT NULL,
+    description        TEXT           NOT NULL,
+    requirements       TEXT           NOT NULL,
+    responsibilities   TEXT           NOT NULL,
+    address            VARCHAR(200)   NOT NULL,
+    numberofpositions  INT            NOT NULL,
+    amount             NUMERIC(18, 2) NULL,
+    recdate            TIMESTAMP      NOT NULL DEFAULT now(),
+    startdate          DATE           NOT NULL,
+    deadline           DATE           NOT NULL,
+    status             INT            NOT NULL DEFAULT 1,
+    verificationstatus INT            NOT NULL DEFAULT 2,
+    vacancystatus      int            NOT NULL DEFAULT 1,
+
+    constraint fk_company_id
+        foreign key (companyid)
+            references company (id),
+    constraint fk_academicprogramid
+        foreign key (academicprogramid)
+            references academicprogramme (id)
+)";
 }

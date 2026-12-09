@@ -34,7 +34,10 @@ public class InternshipModel
     [Required]
     public Status Status { get; set; } =  Status.Active;
     [Required]
-    public VacancyStatus VerificationStatus { get; set; } = VacancyStatus.Draft;
+    public VerificationStatus VerificationStatus { get; set; } = VerificationStatus.NotVerified;
+    [Required]
+    public VacancyStatus VacancyStatus { get; set; }
+    
     
     
     
